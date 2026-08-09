@@ -32,14 +32,10 @@
         html {
             scroll-behavior: smooth;
         }
-
-        /* Hide scrollbar for the carousel but keep functionality */
-        .hide-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .hide-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+        
+        /* Subtle glowing text utility */
+        .text-glow-gold {
+            text-shadow: 0 0 20px rgba(223, 186, 107, 0.3);
         }
     </style>
 </head>
@@ -47,42 +43,42 @@
 <body class="bg-[#08080A] text-[#EAEAEB] font-sans-premium antialiased selection:bg-[#dfba6b] selection:text-slate-950">
 
     <!-- Premium Floating Navigation -->
-    <header class="fixed top-0 left-0 w-full z-40">
-        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-4 relative">
+    <header class="fixed top-0 left-0 w-full z-40 pt-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 relative">
             <div
-                class="backdrop-blur-xl bg-black/40 border border-white/10 rounded-full px-6 py-3 flex items-center justify-between shadow-2xl relative z-20">
+                class="backdrop-blur-2xl bg-[#08080A]/60 border border-white/10 rounded-full px-6 py-3.5 flex items-center justify-between shadow-[0_8px_32px_rgba(0,0,0,0.4)] relative z-20">
                 <!-- Branding Logomark Element -->
                 <a href="" class="flex items-center space-x-3 group">
                     <div
-                        class="w-8 h-8 rounded-full flex items-center justify-center bg-gradient-to-tr from-neutral-900 to-black overflow-hidden">
-                        <img src="/slh/images/seezium.png" alt="Seezium Logo" class="w-full h-full object-contain" />
+                        class="w-9 h-9 rounded-full flex items-center justify-center bg-gradient-to-tr from-neutral-900 to-black border border-white/10 group-hover:border-[#dfba6b]/50 overflow-hidden transition-all duration-300">
+                        <img src="/slh/images/seezium.png" alt="Seezium Logo" class="w-full h-full object-contain p-1" />
                     </div>
                     <div>
                         <span
-                            class="text-sm font-bold tracking-widest text-white uppercase block leading-none">Seezium</span>
+                            class="text-sm font-bold tracking-widest text-white uppercase block leading-none group-hover:text-[#dfba6b] transition-colors duration-300">Seezium</span>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation -->
                 <nav
-                    class="hidden md:flex items-center space-x-6 text-[11px] font-bold uppercase tracking-wider text-neutral-400">
-                    <a href="#venue-details" class="hover:text-white transition-all">Venue</a>
-                    <a href="/slh/PS2026/" class="hover:text-white transition-all">Problem Statements</a>
-                    <a href="/slh/teamDetails2026.docx" class="hover:text-white transition-all">Team Template</a>
-                    <a href="#faq" class="hover:text-white transition-all">FAQ</a>
+                    class="hidden md:flex items-center space-x-8 text-[11px] font-bold uppercase tracking-widest text-neutral-400">
+                    <a href="#venue-details" class="hover:text-white hover:scale-105 transition-all duration-300">Venue</a>
+                    <a href="/slh/PS2026/" class="hover:text-white hover:scale-105 transition-all duration-300">Problem Statements</a>
+                    <a href="/slh/teamDetails2026.docx" class="hover:text-white hover:scale-105 transition-all duration-300">Team Template</a>
+                    <a href="#faq" class="hover:text-white hover:scale-105 transition-all duration-300">FAQ</a>
                 </nav>
 
                 <!-- Actions & Mobile Toggle -->
                 <div class="flex items-center space-x-4">
                     <!-- Desktop Register Button -->
                     <a href="/slh/registration/"
-                        class="hidden md:inline-flex items-center text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-[#dfba6b] to-[#c5a358] text-neutral-950 px-5 py-2.5 rounded-full hover:shadow-lg hover:shadow-[#dfba6b]/20 transition-all">
+                        class="hidden md:inline-flex items-center text-[11px] font-bold uppercase tracking-widest bg-gradient-to-r from-[#dfba6b] to-[#c5a358] text-neutral-950 px-6 py-2.5 rounded-full hover:shadow-[0_0_20px_rgba(223,186,107,0.3)] hover:scale-105 transition-all duration-300">
                         <span>Register now</span>
                     </a>
                     
                     <!-- Hamburger Button (Mobile Only) -->
                     <button id="mobile-menu-open" class="md:hidden text-white hover:text-[#dfba6b] transition-colors focus:outline-none flex items-center justify-center w-8 h-8">
-                        <i class="fa-solid fa-bars text-lg"></i>
+                        <i class="fa-solid fa-bars text-xl"></i>
                     </button>
                 </div>
             </div>
@@ -90,30 +86,29 @@
     </header>
 
     <!-- Mobile Menu Overlay -->
-    <div id="mobile-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[50] hidden opacity-0 transition-opacity duration-300 md:hidden"></div>
+    <div id="mobile-overlay" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[50] hidden opacity-0 transition-opacity duration-300 md:hidden"></div>
 
     <!-- Mobile Slide-In Panel -->
-    <div id="mobile-menu" class="fixed top-0 right-0 w-[280px] sm:w-[320px] h-screen bg-[#0C0C0F]/95 backdrop-blur-2xl border-l border-white/10 p-8 flex flex-col shadow-2xl z-[60] transform translate-x-full transition-transform duration-300 ease-in-out md:hidden overflow-y-auto">
+    <div id="mobile-menu" class="fixed top-0 right-0 w-[85vw] max-w-[320px] h-screen bg-[#0C0C0F]/95 backdrop-blur-3xl border-l border-white/10 p-8 flex flex-col shadow-2xl z-[60] transform translate-x-full transition-transform duration-300 ease-in-out md:hidden overflow-y-auto">
         
         <!-- Mobile Header & Close Button -->
         <div class="flex items-center justify-between mb-12">
             <span class="text-[10px] font-mono-tech tracking-widest text-[#dfba6b] uppercase font-bold">Navigation</span>
-            <button id="mobile-menu-close" class="text-neutral-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all focus:outline-none flex items-center justify-center w-8 h-8 rounded-full">
+            <button id="mobile-menu-close" class="text-neutral-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 transition-all focus:outline-none flex items-center justify-center w-10 h-10 rounded-full">
                 <i class="fa-solid fa-xmark text-sm"></i>
             </button>
         </div>
 
         <!-- Mobile Navigation Links & Button -->
         <div class="flex flex-col space-y-6">
-            <a href="#venue-details" class="text-lg font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-all mobile-link">Venue</a>
-            <a href="/slh/PS2026/" class="text-lg font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-all mobile-link">Problem Statements</a>
-            <a href="/slh/teamDetails2026.docx" class="text-lg font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-all mobile-link">Team Template</a>
-            <a href="#faq" class="text-lg font-bold uppercase tracking-wider text-neutral-400 hover:text-white transition-all mobile-link">FAQ</a>
+            <a href="#venue-details" class="text-lg font-medium tracking-wide text-neutral-400 hover:text-white hover:translate-x-2 transition-all duration-300 mobile-link">Venue</a>
+            <a href="/slh/PS2026/" class="text-lg font-medium tracking-wide text-neutral-400 hover:text-white hover:translate-x-2 transition-all duration-300 mobile-link">Problem Statements</a>
+            <a href="/slh/teamDetails2026.docx" class="text-lg font-medium tracking-wide text-neutral-400 hover:text-white hover:translate-x-2 transition-all duration-300 mobile-link">Team Template</a>
+            <a href="#faq" class="text-lg font-medium tracking-wide text-neutral-400 hover:text-white hover:translate-x-2 transition-all duration-300 mobile-link">FAQ</a>
             
-            <!-- Mobile Register Button (Restored Original Look) -->
-            <div class="pt-2">
+            <div class="pt-6 mt-6 border-t border-white/10">
                 <a href="/slh/registration/"
-                    class="inline-flex items-center text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-[#dfba6b] to-[#c5a358] text-neutral-950 px-6 py-3 rounded-full hover:shadow-lg hover:shadow-[#dfba6b]/20 transition-all mobile-link">
+                    class="flex items-center justify-center text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-[#dfba6b] to-[#c5a358] text-neutral-950 px-6 py-4 rounded-xl shadow-lg shadow-[#dfba6b]/20 active:scale-95 transition-all mobile-link">
                     <span>Register now</span>
                 </a>
             </div>
@@ -121,48 +116,46 @@
     </div>
 
     <!-- Hero Section -->
-    <section
-        class="relative min-h-screen flex items-center justify-center pt-32 pb-24 overflow-hidden border-b border-white/5">
-        <!-- Background Lighting -->
-        <div
-            class="absolute top-1/4 left-1/3 w-[600px] h-[600px] bg-[#dfba6b]/5 rounded-full blur-[160px] pointer-events-none">
-        </div>
-        <div
-            class="absolute bottom-10 right-1/4 w-[400px] h-[400px] bg-indigo-500/5 rounded-full blur-[140px] pointer-events-none">
-        </div>
+    <section class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden border-b border-white/5">
+        <!-- Modern Tech Grid Background -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none"></div>
+        
+        <!-- Ambient Lighting -->
+        <div class="absolute top-1/4 left-1/3 w-[600px] h-[600px] bg-[#dfba6b]/5 rounded-full blur-[160px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-1/4 w-[400px] h-[400px] bg-white/5 rounded-full blur-[140px] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10 w-full">
             <div class="max-w-4xl mx-auto text-center">
 
                 <!-- Status Badge -->
-                <div
-                    class="inline-flex items-center space-x-2 py-1 px-3.5 rounded-full border border-red-500/30 bg-red-500/10 mb-8 animate-pulse">
-                    <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
-                    <span
-                        class="text-[10px] font-mono-tech tracking-widest uppercase text-red-400 font-semibold">Registrations open</span>
+                <div class="inline-flex items-center space-x-2 py-1.5 px-4 rounded-full border border-red-500/30 bg-red-500/10 mb-8 backdrop-blur-sm">
+                    <span class="relative flex h-2 w-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                    </span>
+                    <span class="text-[10px] font-mono-tech tracking-widest uppercase text-red-400 font-bold">Registrations open</span>
                 </div>
 
                 <!-- Clear Direct Heading -->
-                <h1
-                    class="text-5xl sm:text-7xl lg:text-8xl font-serif-luxury text-white tracking-tight leading-none mb-8">
-                    SLH-2026<br class="hidden sm:block">
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-serif-luxury text-white tracking-tight leading-[1.1] mb-6 text-glow-gold">
+                    Seezium Lucknow<br class="hidden sm:block"> Hackathon <span class="text-[#dfba6b]">2026</span>
                 </h1>
 
                 <!-- Direct Copy -->
-                <p class="text-base sm:text-lg text-neutral-400 font-light max-w-2xl mx-auto mb-12 leading-relaxed">
-                    An annual hackathon event that brings together students to collaborate, brainstorm, and build real-world impactful solutions to tackle challenges through technology.
+                <p class="text-base sm:text-lg text-neutral-400 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                    An annual event bringing together innovators to collaborate, brainstorm, and build impactful real-world solutions through technology.
                 </p>
 
                 <!-- High Scannability Split Actions -->
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-5 max-w-xl mx-auto">
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 max-w-xl mx-auto">
                     <a href="/slh/registration/"
-                        class="w-full sm:w-auto px-8 py-4 bg-white text-neutral-950 font-bold uppercase tracking-widest text-xs rounded-lg hover:bg-neutral-200 transition-all text-center flex items-center justify-center space-x-2 shadow-xl shadow-white/5">
+                        class="w-full sm:w-auto px-8 py-4 bg-white text-neutral-950 font-bold uppercase tracking-widest text-[11px] rounded-xl hover:bg-neutral-200 hover:scale-105 transition-all duration-300 text-center flex items-center justify-center space-x-3 shadow-[0_0_30px_rgba(255,255,255,0.1)]">
                         <span>Register your team</span>
                         <i class="fa-solid fa-arrow-right text-[10px]"></i>
                     </a>
 
                     <a href="/slh/PS2026/"
-                        class="w-full sm:w-auto px-8 py-4 bg-neutral-950 hover:bg-neutral-900 border border-white/10 rounded-lg font-mono-tech text-xs tracking-wider text-[#dfba6b] hover:text-white transition-all flex items-center justify-center space-x-2">
+                        class="w-full sm:w-auto px-8 py-4 bg-white/5 backdrop-blur-md hover:bg-white/10 border border-white/10 rounded-xl font-mono-tech text-[11px] font-bold uppercase tracking-widest text-[#dfba6b] hover:text-white transition-all duration-300 flex items-center justify-center space-x-3">
                         <i class="fa-solid fa-file-lines text-sm"></i>
                         <span>Problem Statements</span>
                     </a>
@@ -171,113 +164,132 @@
             </div>
         </div>
         <!-- Scroll Indicator -->
-        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 opacity-50">
-            <span class="text-[9px] uppercase tracking-widest font-mono-tech">Scroll down</span>
-            <div class="w-px h-8 bg-gradient-to-b from-white to-transparent"></div>
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-3 opacity-60 hover:opacity-100 transition-opacity animate-bounce">
+            <span class="text-[9px] uppercase tracking-widest font-mono-tech text-[#dfba6b]">Scroll</span>
+            <div class="w-px h-10 bg-gradient-to-b from-[#dfba6b] to-transparent"></div>
         </div>
     </section>
 
     <!-- Logistics Grid -->
-    <section id="venue-details" class="py-24 bg-[#0B0B0D] border-b border-white/5 relative">
+    <section id="venue-details" class="py-24 bg-[#08080A] relative">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+            
+            <div class="text-center mb-16">
+                <span class="text-[#dfba6b] font-mono-tech text-xs tracking-widest uppercase block mb-3">// EVENT LOGISTICS</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif-luxury text-white">Hackathon Parameters</h2>
+            </div>
 
-            <div
-                class="grid grid-cols-1 md:grid-cols-4 gap-px bg-white/10 border border-white/10 rounded-2xl overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <!-- Card 1 -->
-                <div class="bg-[#0C0C0F] p-8">
+                <div class="bg-gradient-to-b from-white/[0.04] to-transparent border border-white/5 p-6 rounded-3xl hover:-translate-y-2 hover:border-[#dfba6b]/30 transition-all duration-500 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#dfba6b]/5 rounded-full blur-[40px] group-hover:bg-[#dfba6b]/10 transition-all duration-500"></div>
                     <span class="text-[#dfba6b] font-mono-tech text-xs tracking-widest block mb-4">01 // DURATION</span>
-                    <span class="text-3xl font-serif-luxury text-white block">1-Day Event</span>
-                    <span class="text-xs text-neutral-500 block mt-2">Live evaluation timeline</span>
+                    <span class="text-3xl font-serif-luxury text-white block mb-2">1-Day Event</span>
+                    <span class="text-sm text-neutral-500 font-light block">Live evaluation timeline</span>
                 </div>
                 <!-- Card 2 -->
-                <div class="bg-[#0C0C0F] p-8">
+                <div class="bg-gradient-to-b from-white/[0.04] to-transparent border border-white/5 p-6 rounded-3xl hover:-translate-y-2 hover:border-[#dfba6b]/30 transition-all duration-500 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#dfba6b]/5 rounded-full blur-[40px] group-hover:bg-[#dfba6b]/10 transition-all duration-500"></div>
                     <span class="text-[#dfba6b] font-mono-tech text-xs tracking-widest block mb-4">02 // LOCATION</span>
-                    <span class="text-3xl font-serif-luxury text-white block">New Campus, LU</span>
-                    <span class="text-xs text-neutral-500 block mt-2">Physical screening venue</span>
+                    <span class="text-3xl font-serif-luxury text-white block mb-2">New Campus, LU</span>
+                    <span class="text-sm text-neutral-500 font-light block">Physical screening venue</span>
                 </div>
                 <!-- Card 3 -->
-                <div class="bg-[#0C0C0F] p-8">
-                    <span class="text-[#dfba6b] font-mono-tech text-xs tracking-widest block mb-4">03 //
-                        REWARDS</span>
-                    <span class="text-3xl font-serif-luxury text-white block">₹10,000+</span>
-                    <span class="text-xs text-neutral-500 block mt-2">Total cash prize pool</span>
+                <div class="bg-gradient-to-b from-white/[0.04] to-transparent border border-white/5 p-6 rounded-3xl hover:-translate-y-2 hover:border-[#dfba6b]/30 transition-all duration-500 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#dfba6b]/5 rounded-full blur-[40px] group-hover:bg-[#dfba6b]/10 transition-all duration-500"></div>
+                    <span class="text-[#dfba6b] font-mono-tech text-xs tracking-widest block mb-4">03 // REWARDS</span>
+                    <span class="text-3xl font-serif-luxury text-white block mb-2">₹10,000+</span>
+                    <span class="text-sm text-neutral-500 font-light block">Total cash prize pool</span>
                 </div>
                 <!-- Card 4 -->
-                <div class="bg-[#0C0C0F] p-8">
-                    <span class="text-[#dfba6b] font-mono-tech text-xs tracking-widest block mb-4">04 //
-                        FORMATION</span>
-                    <span class="text-3xl font-serif-luxury text-white block">4 to 6 Members</span>
-                    <span class="text-xs text-neutral-500 block mt-2">Required team formation</span>
+                <div class="bg-gradient-to-b from-white/[0.04] to-transparent border border-white/5 p-6 rounded-3xl hover:-translate-y-2 hover:border-[#dfba6b]/30 transition-all duration-500 group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-[#dfba6b]/5 rounded-full blur-[40px] group-hover:bg-[#dfba6b]/10 transition-all duration-500"></div>
+                    <span class="text-[#dfba6b] font-mono-tech text-xs tracking-widest block mb-4">04 // FORMATION</span>
+                    <span class="text-3xl font-serif-luxury text-white block mb-2">4 to 6 Members</span>
+                    <span class="text-sm text-neutral-500 font-light block">Required team assembly</span>
                 </div>
             </div>
 
         </div>
     </section>
 
-    <!-- Premium Hackathon Sequence Map Roadmap (Scrollable Carousel) -->
-    <section id="timeline-roadmap" class="py-24 bg-[#0B0B0D] border-b border-white/5 relative">
+    <!-- Premium Hackathon Sequence Map Roadmap (Changed from Carousel to Grid) -->
+    <section id="timeline-roadmap" class="py-24 bg-[#0B0B0D] relative border-t border-white/5">
         <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative">
 
             <!-- Section Header -->
             <div class="text-center mb-16">
-                <span class="text-[#dfba6b] font-mono-tech text-xs tracking-widest uppercase block mb-3">// EXECUTION
-                    VECTOR</span>
-                <h2 class="text-4xl sm:text-5xl font-serif-luxury text-white">Event Sequence Map</h2>
-                <p class="text-xs sm:text-sm text-neutral-400 font-light mt-2 max-w-md mx-auto">The step-by-step
-                    structural pipeline of the hackathon mechanics from team assembly to final results.</p>
+                <span class="text-[#dfba6b] font-mono-tech text-xs tracking-widest uppercase block mb-3">// EXECUTION VECTOR</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif-luxury text-white">Event Sequence Map</h2>
+                <p class="text-sm text-neutral-400 font-light mt-4 max-w-md mx-auto">The step-by-step structural pipeline of the hackathon mechanics from team assembly to final results.</p>
             </div>
 
-            <!-- Scrollable Carousel Container -->
-            <div class="relative w-full overflow-hidden">
-                <!-- Fade Gradients for edge indication -->
-                <div class="absolute top-0 left-0 w-8 h-full bg-gradient-to-r from-[#0B0B0D] to-transparent z-20 pointer-events-none lg:hidden"></div>
-                <div class="absolute top-0 right-0 w-8 h-full bg-gradient-to-l from-[#0B0B0D] to-transparent z-20 pointer-events-none lg:hidden"></div>
-
-                <div class="flex overflow-x-auto snap-x snap-mandatory gap-8 pb-10 pt-4 hide-scrollbar relative z-10" id="roadmap-carousel">
+            <!-- Sequence Grid Container -->
+            <div class="relative w-full">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10 w-full" id="roadmap-grid">
                     
                     <!-- Phase Node 1 -->
-                    <div class="snap-center shrink-0 w-[85vw] sm:w-[280px] text-center group flex flex-col items-center relative">
-                        <!-- Horizontal Connecting Dotted Line -->
-                        <div class="absolute top-6 left-[50%] w-full h-0.5 border-t-2 border-dashed border-[#dfba6b]/30 -z-10"></div>
+                    <div class="w-full group flex flex-col items-start lg:items-center text-left lg:text-center relative">
+                        <!-- Horizontal Connecting Dotted Line (Desktop) -->
+                        <div class="hidden lg:block absolute top-8 left-[50%] w-full h-[2px] bg-gradient-to-r from-[#dfba6b]/40 to-transparent bg-[length:12px_2px] bg-repeat-x -z-10"></div>
+                        <!-- Vertical Connecting Dotted Line (Mobile/Tablet) -->
+                        <div class="lg:hidden absolute top-16 left-8 h-[calc(100%+2rem)] w-[2px] bg-gradient-to-b from-[#dfba6b]/40 to-transparent bg-[length:2px_12px] bg-repeat-y -z-10"></div>
                         
-                        <div class="w-12 h-12 rounded-full bg-neutral-950 border-2 border-[#dfba6b] flex items-center justify-center font-mono-tech text-xs text-[#dfba6b] font-bold mb-5 shadow-lg shadow-amber-500/5 group-hover:scale-110 transition-transform">01</div>
-                        <h3 class="text-md font-semibold text-white tracking-tight mb-2">Team Assembly</h3>
-                        <p class="text-xs text-neutral-400 font-light leading-relaxed max-w-[220px]">
-                            Form your cross-functional cohort of 4 to 6 members and configure structural data schemas.
-                        </p>
+                        <div class="w-16 h-16 shrink-0 rounded-full bg-[#08080A] border border-[#dfba6b]/30 group-hover:border-[#dfba6b] flex items-center justify-center font-mono-tech text-sm text-[#dfba6b] font-bold mb-6 shadow-[0_0_30px_rgba(223,186,107,0.05)] group-hover:shadow-[0_0_30px_rgba(223,186,107,0.2)] transition-all duration-300">01</div>
+                        
+                        <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-6 lg:p-8 w-full group-hover:bg-white/[0.04] transition-colors duration-300 ml-20 lg:ml-0">
+                            <h3 class="text-lg font-serif-luxury text-white tracking-wide mb-3">Team Assembly</h3>
+                            <p class="text-sm text-neutral-400 font-light leading-relaxed">
+                                Form your cross-functional cohort of 4 to 6 members and configure structural data schemas.
+                            </p>
+                        </div>
                     </div>
 
                     <!-- Phase Node 2 -->
-                    <div class="snap-center shrink-0 w-[85vw] sm:w-[280px] text-center group flex flex-col items-center relative">
-                        <!-- Horizontal Connecting Dotted Line -->
-                        <div class="absolute top-6 left-[50%] w-full h-0.5 border-t-2 border-dashed border-[#dfba6b]/30 -z-10"></div>
+                    <div class="w-full group flex flex-col items-start lg:items-center text-left lg:text-center relative mt-6 lg:mt-0">
+                        <!-- Horizontal Connecting Dotted Line (Desktop) -->
+                        <div class="hidden lg:block absolute top-8 left-[50%] w-full h-[2px] bg-gradient-to-r from-[#dfba6b]/40 to-transparent bg-[length:12px_2px] bg-repeat-x -z-10"></div>
+                        <!-- Vertical Connecting Dotted Line (Mobile/Tablet) -->
+                        <div class="lg:hidden absolute top-16 left-8 h-[calc(100%+2rem)] w-[2px] bg-gradient-to-b from-[#dfba6b]/40 to-transparent bg-[length:2px_12px] bg-repeat-y -z-10"></div>
                         
-                        <div class="w-12 h-12 rounded-full bg-neutral-950 border-2 border-[#dfba6b]/50 group-hover:border-[#dfba6b] flex items-center justify-center font-mono-tech text-xs text-[#dfba6b] font-bold mb-5 shadow-lg shadow-amber-500/5 group-hover:scale-110 transition-transform">02</div>
-                        <h3 class="text-md font-semibold text-white tracking-tight mb-2">Remote Development</h3>
-                        <p class="text-xs text-neutral-400 font-light leading-relaxed max-w-[220px]">
-                            Download required submission matrices, choose your target track, and engineer the prototype.
-                        </p>
+                        <div class="w-16 h-16 shrink-0 rounded-full bg-[#08080A] border border-white/10 group-hover:border-[#dfba6b]/50 flex items-center justify-center font-mono-tech text-sm text-white font-bold mb-6 transition-all duration-300">02</div>
+                        
+                        <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-6 lg:p-8 w-full group-hover:bg-white/[0.04] transition-colors duration-300 ml-20 lg:ml-0">
+                            <h3 class="text-lg font-serif-luxury text-white tracking-wide mb-3">Remote Development</h3>
+                            <p class="text-sm text-neutral-400 font-light leading-relaxed">
+                                Download required submission matrices, choose your target track, and engineer the prototype.
+                            </p>
+                        </div>
                     </div>
 
                     <!-- Phase Node 3 -->
-                    <div class="snap-center shrink-0 w-[85vw] sm:w-[280px] text-center group flex flex-col items-center relative">
-                        <!-- Horizontal Connecting Dotted Line -->
-                        <div class="absolute top-6 left-[50%] w-full h-0.5 border-t-2 border-dashed border-[#dfba6b]/30 -z-10"></div>
+                    <div class="w-full group flex flex-col items-start lg:items-center text-left lg:text-center relative mt-6 lg:mt-0">
+                        <!-- Horizontal Connecting Dotted Line (Desktop) -->
+                        <div class="hidden lg:block absolute top-8 left-[50%] w-full h-[2px] bg-gradient-to-r from-[#dfba6b]/40 to-transparent bg-[length:12px_2px] bg-repeat-x -z-10"></div>
+                        <!-- Vertical Connecting Dotted Line (Mobile/Tablet) -->
+                        <div class="lg:hidden absolute top-16 left-8 h-[calc(100%+2rem)] w-[2px] bg-gradient-to-b from-[#dfba6b]/40 to-transparent bg-[length:2px_12px] bg-repeat-y -z-10"></div>
                         
-                        <div class="w-12 h-12 rounded-full bg-neutral-950 border-2 border-[#dfba6b]/50 group-hover:border-[#dfba6b] flex items-center justify-center font-mono-tech text-xs text-[#dfba6b] font-bold mb-5 shadow-lg shadow-amber-500/5 group-hover:scale-110 transition-transform">03</div>
-                        <h3 class="text-md font-semibold text-white tracking-tight mb-2">Live Screening Round</h3>
-                        <p class="text-xs text-neutral-400 font-light leading-relaxed max-w-[220px]">
-                            Present completed functional builds directly to our tech evaluation panel in the evaluation round.
-                        </p>
+                        <div class="w-16 h-16 shrink-0 rounded-full bg-[#08080A] border border-white/10 group-hover:border-[#dfba6b]/50 flex items-center justify-center font-mono-tech text-sm text-white font-bold mb-6 transition-all duration-300">03</div>
+                        
+                        <div class="bg-white/[0.02] border border-white/5 rounded-2xl p-6 lg:p-8 w-full group-hover:bg-white/[0.04] transition-colors duration-300 ml-20 lg:ml-0">
+                            <h3 class="text-lg font-serif-luxury text-white tracking-wide mb-3">Live Screening</h3>
+                            <p class="text-sm text-neutral-400 font-light leading-relaxed">
+                                Present completed functional builds directly to our tech evaluation panel in the live round.
+                            </p>
+                        </div>
                     </div>
 
-                    <!-- Phase Node 4 (Last Node - No Line) -->
-                    <div class="snap-center shrink-0 w-[85vw] sm:w-[280px] text-center group flex flex-col items-center relative pr-4 lg:pr-0">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-tr from-[#dfba6b] to-[#c5a358] flex items-center justify-center font-mono-tech text-xs text-neutral-950 font-black mb-5 shadow-xl shadow-amber-500/20 group-hover:scale-110 transition-transform">04</div>
-                        <h3 class="text-md font-semibold text-[#dfba6b] tracking-tight mb-2">Same-Day Results</h3>
-                        <p class="text-xs text-neutral-400 font-light leading-relaxed max-w-[220px]">
-                            Conclude intense panel review metrics and access real-time scoring data updates that same evening.
-                        </p>
+                    <!-- Phase Node 4 (Last Node) -->
+                    <div class="w-full group flex flex-col items-start lg:items-center text-left lg:text-center relative mt-6 lg:mt-0">
+                        <div class="w-16 h-16 shrink-0 rounded-full bg-gradient-to-tr from-[#dfba6b] to-[#c5a358] flex items-center justify-center font-mono-tech text-sm text-neutral-950 font-black mb-6 shadow-[0_0_30px_rgba(223,186,107,0.3)] transition-all duration-300 transform group-hover:scale-110">04</div>
+                        
+                        <div class="bg-gradient-to-b from-white/[0.03] to-[#dfba6b]/[0.02] border border-[#dfba6b]/20 rounded-2xl p-6 lg:p-8 w-full transition-colors duration-300 relative overflow-hidden ml-20 lg:ml-0">
+                            <div class="absolute inset-0 bg-[#dfba6b]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                            <h3 class="text-lg font-serif-luxury text-[#dfba6b] tracking-wide mb-3 relative z-10">Same-Day Results</h3>
+                            <p class="text-sm text-neutral-400 font-light leading-relaxed relative z-10">
+                                Conclude intense panel review metrics and access real-time scoring data that same evening.
+                            </p>
+                        </div>
                     </div>
 
                 </div>
@@ -287,69 +299,64 @@
     </section>
 
     <!-- FAQ Accordion Component -->
-    <section id="faq" class="py-24 bg-gradient-to-b from-[#08080A] to-black border-b border-white/5">
-        <div class="max-w-4xl mx-auto px-6 sm:px-8">
+    <section id="faq" class="py-24 bg-[#08080A] border-t border-white/5 relative">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,_var(--tw-gradient-stops))] from-white/[0.02] via-[#08080A] to-[#08080A] pointer-events-none"></div>
+
+        <div class="max-w-3xl mx-auto px-6 sm:px-8 relative z-10">
 
             <div class="text-center mb-16">
-                <span class="text-[#dfba6b] font-mono-tech text-xs tracking-widest uppercase block mb-3">// QUESTIONS
-                    & ANSWERS</span>
-                <h2 class="text-4xl sm:text-5xl font-serif-luxury text-white">Frequently Asked Questions</h2>
+                <span class="text-[#dfba6b] font-mono-tech text-xs tracking-widest uppercase block mb-3">// Q & A</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif-luxury text-white">Frequently Asked Questions</h2>
             </div>
 
-            <div class="space-y-6">
+            <div class="space-y-4">
                 <!-- Item 1 -->
-                <div class="border-b border-white/10 pb-6 group cursor-pointer" onclick="toggleFaq(this)">
-                    <div class="flex items-center justify-between">
-                        <h3
-                            class="text-base sm:text-lg font-medium text-white group-hover:text-[#dfba6b] transition-colors duration-300">
+                <div class="bg-white/[0.02] border border-white/5 rounded-2xl hover:bg-white/[0.04] transition-all duration-300 group cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between p-6 sm:p-8">
+                        <h3 class="text-base sm:text-lg font-medium text-white group-hover:text-[#dfba6b] transition-colors duration-300">
                             How is the evaluation system managed?
                         </h3>
-                        <span class="faq-icon text-[#dfba6b] transition-transform duration-300 transform"><i
-                                class="fa-solid fa-plus text-xs"></i></span>
+                        <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-[#dfba6b]/10 transition-colors">
+                            <span class="faq-icon text-white group-hover:text-[#dfba6b] transition-transform duration-300 transform"><i class="fa-solid fa-plus text-xs"></i></span>
+                        </div>
                     </div>
-                    <div
-                        class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0 mt-3">
-                        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed font-light">
-                            Teams develop prototypes remotely based on their problem statement. Your prototype must be
-                            brought down to the live evaluation round for direct scoring.
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0 px-6 sm:px-8">
+                        <p class="text-sm text-neutral-400 leading-relaxed font-light pb-8">
+                            Teams develop prototypes remotely based on their problem statement. Your prototype must be brought down to the live evaluation round for direct scoring.
                         </p>
                     </div>
                 </div>
 
                 <!-- Item 2 -->
-                <div class="border-b border-white/10 pb-6 group cursor-pointer" onclick="toggleFaq(this)">
-                    <div class="flex items-center justify-between">
-                        <h3
-                            class="text-base sm:text-lg font-medium text-white group-hover:text-[#dfba6b] transition-colors duration-300">
+                <div class="bg-white/[0.02] border border-white/5 rounded-2xl hover:bg-white/[0.04] transition-all duration-300 group cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between p-6 sm:p-8">
+                        <h3 class="text-base sm:text-lg font-medium text-white group-hover:text-[#dfba6b] transition-colors duration-300">
                             When are final data results announced?
                         </h3>
-                        <span class="faq-icon text-[#dfba6b] transition-transform duration-300 transform"><i
-                                class="fa-solid fa-plus text-xs"></i></span>
+                        <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-[#dfba6b]/10 transition-colors">
+                            <span class="faq-icon text-white group-hover:text-[#dfba6b] transition-transform duration-300 transform"><i class="fa-solid fa-plus text-xs"></i></span>
+                        </div>
                     </div>
-                    <div
-                        class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0 mt-3">
-                        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed font-light">
-                            All interactive pitch presentations conclude within a single daytime window. After a brief
-                            closed panel break, the ranking data is verified and announced live at the venue that same
-                            evening.
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0 px-6 sm:px-8">
+                        <p class="text-sm text-neutral-400 leading-relaxed font-light pb-8">
+                            All interactive pitch presentations conclude within a single daytime window. After a brief closed panel break, the ranking data is verified and announced live at the venue that same evening.
                         </p>
                     </div>
                 </div>
 
                 <!-- Item 3 -->
-                <div class="border-b border-white/10 pb-6 group cursor-pointer" onclick="toggleFaq(this)">
-                    <div class="flex items-center justify-between">
-                        <h3
-                            class="text-base sm:text-lg font-medium text-white group-hover:text-[#dfba6b] transition-colors duration-300">
+                <div class="bg-white/[0.02] border border-white/5 rounded-2xl hover:bg-white/[0.04] transition-all duration-300 group cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between p-6 sm:p-8">
+                        <h3 class="text-base sm:text-lg font-medium text-white group-hover:text-[#dfba6b] transition-colors duration-300">
                             Is there an entry or registration processing fee?
                         </h3>
-                        <span class="faq-icon text-[#dfba6b] transition-transform duration-300 transform"><i
-                                class="fa-solid fa-plus text-xs"></i></span>
+                        <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-[#dfba6b]/10 transition-colors">
+                            <span class="faq-icon text-white group-hover:text-[#dfba6b] transition-transform duration-300 transform"><i class="fa-solid fa-plus text-xs"></i></span>
+                        </div>
                     </div>
-                    <div
-                        class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0 mt-3">
-                        <p class="text-xs sm:text-sm text-neutral-400 leading-relaxed font-light">
-                            No. There is no registration or entry fees.
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-in-out opacity-0 px-6 sm:px-8">
+                        <p class="text-sm text-neutral-400 leading-relaxed font-light pb-8">
+                            No. There is no registration or entry fees to participate in the hackathon.
                         </p>
                     </div>
                 </div>
@@ -359,74 +366,55 @@
     </section>
 
     <!-- Premium Footer Component -->
-    <footer class="bg-[#050507] border-t border-white/5 py-16 text-neutral-400">
-        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12">
+    <footer class="bg-[#050507] relative py-16 text-neutral-400 overflow-hidden">
+        <!-- Top Gradient Border -->
+        <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
 
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 relative z-10">
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-12 mb-16">
                 <!-- Branding Context -->
                 <div class="md:col-span-2">
-                    <div class="flex items-center space-x-3 mb-6">
-                        <div
-                            class="w-8 h-8 rounded-full flex items-center justify-center bg-gradient-to-tr from-neutral-900 to-black overflow-hidden">
-                            <img src="/slh/images/seezium.png" alt="Seezium Logo"
-                                class="w-full h-full object-contain" />
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-10 h-10 rounded-full flex items-center justify-center bg-gradient-to-tr from-neutral-900 to-black border border-white/10 overflow-hidden shadow-lg">
+                            <img src="/slh/images/seezium.png" alt="Seezium Logo" class="w-full h-full object-contain p-1.5" />
                         </div>
-                        <span
-                            class="text-sm font-bold tracking-widest text-white uppercase font-mono-tech">SLH-2026</span>
+                        <span class="text-base font-bold tracking-widest text-white uppercase font-mono-tech">SLH-2026</span>
                     </div>
-                    <p class="text-xs text-neutral-500 max-w-sm leading-relaxed">
+                    <p class="text-sm text-neutral-500 max-w-sm leading-relaxed font-light">
                         The Seezium Lucknow Hackathon (SLH-2026) is a flagship innovation initiative that brings together students to collaborate, brainstorm, and build impactful solutions through creativity and teamwork.
-
                     </p>
                 </div>
 
                 <!-- Indexes -->
                 <div>
-                    <h4 class="text-[10px] font-mono-tech uppercase tracking-widest text-white font-semibold mb-6">
-                        Resources</h4>
-                    <ul class="space-y-3 text-xs">
-                        <li><a href="/slh/PS2026/"
-                                class="hover:text-[#dfba6b] transition-colors flex items-center space-x-2"><i
-                                    class="fa-solid fa-arrow-right text-[8px] opacity-50"></i> <span>Problem
-                                    Statements</span></a></li>
-                        <li><a href="/slh/teamDetails2026.docx"
-                                class="hover:text-[#dfba6b] transition-colors flex items-center space-x-2"><i
-                                    class="fa-solid fa-arrow-right text-[8px] opacity-50"></i> <span>Team Template
-                                    (.docx)</span></a></li>
-                        <li><a href="#timeline-roadmap"
-                                class="hover:text-[#dfba6b] transition-colors flex items-center space-x-2"><i
-                                    class="fa-solid fa-arrow-right text-[8px] opacity-50"></i> <span>Event
-                                    parameters</span></a></li>
+                    <h4 class="text-[11px] font-mono-tech uppercase tracking-widest text-white font-bold mb-6">Resources</h4>
+                    <ul class="space-y-4 text-sm font-light">
+                        <li><a href="/slh/PS2026/" class="hover:text-[#dfba6b] transition-colors flex items-center space-x-3"><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i> <span>Problem Statements</span></a></li>
+                        <li><a href="/slh/teamDetails2026.docx" class="hover:text-[#dfba6b] transition-colors flex items-center space-x-3"><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i> <span>Team Template (.docx)</span></a></li>
+                        <li><a href="#timeline-roadmap" class="hover:text-[#dfba6b] transition-colors flex items-center space-x-3"><i class="fa-solid fa-arrow-right text-[10px] opacity-40"></i> <span>Event Parameters</span></a></li>
                     </ul>
                 </div>
 
-                <!-- Channels with Instagram Integration -->
+                <!-- Channels -->
                 <div>
-                    <h4 class="text-[10px] font-mono-tech uppercase tracking-widest text-white font-semibold mb-6">
-                        Follow us</h4>
-                    <div class="flex space-x-3 mb-6">
-                        <a href="https://www.instagram.com/seezium.in"
-                            class="w-8 h-8 rounded-full bg-neutral-900 border border-white/10 flex items-center justify-center hover:border-[#dfba6b]/60 hover:text-[#dfba6b] transition-colors"><i
-                                class="fa-brands fa-instagram text-xs"></i></a>
-                        <a href="https://in.linkedin.com/company/seezium-in"
-                            class="w-8 h-8 rounded-full bg-neutral-900 border border-white/10 flex items-center justify-center hover:border-[#dfba6b]/60 hover:text-[#dfba6b] transition-colors"><i
-                                class="fa-brands fa-linkedin-in text-xs"></i></a>
-                        <a href="https://github.com/Seezium-Technologies"
-                            class="w-8 h-8 rounded-full bg-neutral-900 border border-white/10 flex items-center justify-center hover:border-[#dfba6b]/60 hover:text-[#dfba6b] transition-colors"><i
-                                class="fa-brands fa-github text-xs"></i></a>
+                    <h4 class="text-[11px] font-mono-tech uppercase tracking-widest text-white font-bold mb-6">Connect</h4>
+                    <div class="flex space-x-4 mb-8">
+                        <a href="https://www.instagram.com/seezium.in" class="w-10 h-10 rounded-full bg-white/[0.03] border border-white/5 flex items-center justify-center hover:bg-[#dfba6b]/10 hover:border-[#dfba6b]/40 hover:text-[#dfba6b] hover:scale-110 transition-all duration-300 shadow-lg"><i class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="https://in.linkedin.com/company/seezium-in" class="w-10 h-10 rounded-full bg-white/[0.03] border border-white/5 flex items-center justify-center hover:bg-[#dfba6b]/10 hover:border-[#dfba6b]/40 hover:text-[#dfba6b] hover:scale-110 transition-all duration-300 shadow-lg"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+                        <a href="https://github.com/Seezium-Technologies" class="w-10 h-10 rounded-full bg-white/[0.03] border border-white/5 flex items-center justify-center hover:bg-[#dfba6b]/10 hover:border-[#dfba6b]/40 hover:text-[#dfba6b] hover:scale-110 transition-all duration-300 shadow-lg"><i class="fa-brands fa-github text-sm"></i></a>
                     </div>
-                    <span class="text-[10px] font-mono-tech text-neutral-600 block leading-tight">Inquiries:</span>
-                    <a href="mailto:seeziumhackathon@gmail.com" class="text-xs text-[#dfba6b] hover:underline">
+                    <span class="text-[10px] font-mono-tech tracking-widest uppercase text-neutral-600 block mb-2">Inquiries</span>
+                    <a href="mailto:seeziumhackathon@gmail.com" class="text-sm text-[#dfba6b] hover:text-white transition-colors">
                         seeziumhackathon@gmail.com
                     </a>
                 </div>
             </div>
 
             <!-- Standard Bottom -->
-            <div
-                class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-neutral-600">
+            <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-600 font-light">
                 <p>&copy; 2026 Seezium Technologies. All rights reserved.</p>
-                <p class="mt-2 sm:mt-0 font-mono-tech">Jankipuram Extension, Lucknow 226031</p>
+                <p class="mt-4 sm:mt-0 font-mono-tech tracking-wide">Jankipuram Extension, Lucknow 226031</p>
             </div>
 
         </div>
@@ -443,10 +431,12 @@
                 answer.style.maxHeight = '0px';
                 answer.style.opacity = '0';
                 icon.style.transform = 'rotate(0deg)';
+                element.classList.remove('border-white/20');
             } else {
                 answer.style.maxHeight = answer.scrollHeight + 'px';
                 answer.style.opacity = '1';
                 icon.style.transform = 'rotate(45deg)';
+                element.classList.add('border-white/20');
             }
         }
 
@@ -458,30 +448,23 @@
         const mobileLinks = document.querySelectorAll('.mobile-link');
 
         function openMobileMenu() {
-            // Show overlay
             mobileOverlay.classList.remove('hidden');
-            // Slight delay allows display:block to process before triggering opacity transition
             setTimeout(() => {
                 mobileOverlay.classList.remove('opacity-0');
             }, 10);
             
-            // Slide in menu
             mobileMenu.classList.remove('translate-x-full');
-            // Prevent body scroll
             document.body.style.overflow = 'hidden';
         }
 
         function closeMobileMenu() {
-            // Slide out menu
             mobileMenu.classList.add('translate-x-full');
             
-            // Hide overlay
             mobileOverlay.classList.add('opacity-0');
             setTimeout(() => {
                 mobileOverlay.classList.add('hidden');
-            }, 300); // Matches the Tailwind transition duration (300ms)
+            }, 300); 
             
-            // Restore body scroll
             document.body.style.overflow = '';
         }
 
@@ -489,7 +472,6 @@
         mobileMenuCloseBtn.addEventListener('click', closeMobileMenu);
         mobileOverlay.addEventListener('click', closeMobileMenu);
 
-        // Close menu when a link is clicked
         mobileLinks.forEach(link => {
             link.addEventListener('click', closeMobileMenu);
         });
