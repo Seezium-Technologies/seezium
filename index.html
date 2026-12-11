@@ -4,18 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seezium Technologies</title>
+    <title>Seezium Technologies | Strategic Digital Advisory</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
-        rel="stylesheet">
+    <!-- Modern, digital, and sharp typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700;900&display=swap" rel="stylesheet">
 
-    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
-    <link rel="manifest" href="images/favicon/site.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="static/images/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="static/images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="static/images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="static/images/favicon/site.webmanifest">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -25,14 +24,22 @@
             theme: {
                 extend: {
                     colors: {
-                        'agency-gold': '#D4AF37',
-                        'agency-dark': '#0A0A0A',
-                        'agency-surface': '#161616',
-                        'agency-accent': '#3b82f6',
+                        'brand-bg': '#121212', // Dark charcoal/off-black to reduce harsh contrast
+                        'brand-surface': '#1E1E1E', // Slightly lighter for cards
+                        'brand-border': '#333333', // Soft dark border
+                        'brand-text': '#E0E0E0', // Off-white text for lower contrast readability
+                        'brand-muted': '#9E9E9E', // Medium gray for secondary text
+                        'brand-primary': '#D32F2F', // Muted Red
+                        'brand-secondary': '#9B0000', // Deep Red
+                        'brand-accent': '#FF5252' // Soft Bright Red for hovers
                     },
                     fontFamily: {
                         'sans': ['Inter', 'sans-serif'],
-                        'serif': ['Playfair Display', 'serif'],
+                        'display': ['Space Grotesk', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'modern': '0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1)',
+                        'modern-hover': '0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2)',
                     }
                 }
             }
@@ -40,357 +47,413 @@
     </script>
     <style>
         body {
-            background-color: #0A0A0A;
-            color: #ffffff;
+            background-color: #121212;
+            color: #E0E0E0;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
 
-        .glass {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        /* Modern, sharp components */
+        .btn-solid {
+            background: linear-gradient(135deg, #D32F2F 0%, #9B0000 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px; 
+            transition: all 0.2s ease-in-out;
+            box-shadow: 0 4px 14px 0 rgba(211, 47, 47, 0.2);
+        }
+        .btn-solid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(211, 47, 47, 0.4);
+            color: #FFFFFF;
         }
 
-        .text-gradient {
-            background: linear-gradient(to right, #ffffff, #a1a1a1);
+        .btn-outline {
+            background-color: transparent;
+            color: #E0E0E0;
+            border: 2px solid #333333;
+            border-radius: 8px;
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-outline:hover {
+            border-color: #D32F2F;
+            color: #FF5252;
+            background-color: #1E1E1E;
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            border-color: #4A1515;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #FF5252, #D32F2F, #9B0000);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
+        }
+
+        /* Sharp geometric background elements */
+        .geo-shape {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
         }
     </style>
 </head>
 
-<body class="font-sans antialiased">
+<body class="font-sans relative">
 
-    <nav class="fixed w-full z-50 transition-all duration-300 glass border-b border-white/10">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-2xl font-extrabold tracking-tighter flex items-center gap-2">
-                <!-- <span class="bg-white text-black px-2 py-0.5 rounded">S</span> -->
-                <img src="images/seezium-tp.png" class="h-10 w-10" alt="">
+    <!-- Modern Tech Background Decorations (Deep red orbs) -->
+    <div class="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] bg-brand-secondary/20 rounded-full blur-[120px] -z-10 mix-blend-screen pointer-events-none"></div>
+    <div class="absolute top-[20%] right-[-10%] w-[600px] h-[600px] bg-brand-primary/10 rounded-full blur-[120px] -z-10 mix-blend-screen pointer-events-none"></div>
+
+    <!-- Structured Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 pt-4 px-4 md:px-0">
+        <div class="container mx-auto px-6 py-4 bg-brand-bg/90 backdrop-blur-md rounded-xl shadow-sm border border-brand-border flex justify-between items-center">
+            <a href="#" class="text-2xl font-display font-black tracking-tight flex items-center gap-3 text-brand-text">
+                <div class="bg-brand-surface border border-brand-border p-2 rounded-lg shadow-sm">
+                    <img src="static/images/seezium-tp.png" class="h-6 w-6 object-contain" alt="" onerror="this.style.display='none'">
+                </div>
                 SEEZIUM
             </a>
 
-            <ul class="hidden md:flex space-x-8 items-center font-medium text-sm uppercase tracking-widest">
-                <li><a href="#home" class="hover:text-agency-accent transition-colors">Home</a></li>
-                <li><a href="#services" class="hover:text-agency-accent transition-colors">Services</a></li>
-                <li><a href="#work" class="hover:text-agency-accent transition-colors">Work</a></li>
-                <li><a href="#about" class="hover:text-agency-accent transition-colors">Agency</a></li>
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-8 items-center text-sm font-semibold text-brand-muted uppercase tracking-wider">
+                <li><a href="#about" class="hover:text-brand-accent transition-colors">Firm Overview</a></li>
+                <li><a href="#services" class="hover:text-brand-accent transition-colors">Capabilities</a></li>
+                <li><a href="#work" class="hover:text-brand-accent transition-colors">Case Studies</a></li>
+                <li><a href="#pricing" class="hover:text-brand-accent transition-colors">Retainers</a></li>
+            </ul>
+
+            <!-- CTA & Mobile Toggle -->
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/917234078068" class="hidden md:inline-block btn-solid px-7 py-3 text-sm font-bold uppercase tracking-wider text-white">
+                    Engage Our Team
+                </a>
+                <button id="mobileMenuBtn" class="md:hidden text-brand-text bg-brand-surface border border-brand-border p-3 rounded-lg focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden absolute w-[calc(100%-2rem)] left-4 top-24 bg-brand-surface rounded-xl shadow-xl border border-brand-border overflow-hidden">
+            <ul class="flex flex-col px-6 py-8 text-sm font-bold uppercase tracking-wider text-brand-text space-y-6 text-center">
+                <li><a href="#about" class="block hover:text-brand-accent transition-colors">Firm Overview</a></li>
+                <li><a href="#services" class="block hover:text-brand-accent transition-colors">Capabilities</a></li>
+                <li><a href="#work" class="block hover:text-brand-accent transition-colors">Case Studies</a></li>
+                <li><a href="#pricing" class="block hover:text-brand-accent transition-colors">Retainers</a></li>
                 <li>
-                    <a href="https://wa.me/917234078068"
-                        class="bg-white text-black px-5 py-2.5 rounded-full text-xs font-bold hover:bg-agency-accent hover:text-white transition-all">
-                        LET'S TALK
+                    <a href="https://wa.me/917234078068" class="inline-block btn-solid px-6 py-4 w-full text-center mt-4 text-white">
+                        Engage Our Team
                     </a>
                 </li>
             </ul>
         </div>
     </nav>
 
-    <header id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
-        <div
-            class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-agency-accent/10 blur-[120px] rounded-full -z-10">
-        </div>
-
-        <div class="container mx-auto px-6">
-            <div class="max-w-4xl">
-                <span
-                    class="inline-block py-1 px-3 rounded-full border border-white/20 text-xs font-bold tracking-widest mb-6 text-white/60">
-                    ESTABLISHED 2025 // LUCKNOW
-                </span>
-                <h1 class="font-serif text-6xl md:text-8xl mb-8 leading-[1.1]">
-                    Crafting <span class="italic text-gradient pr-1">Digital</span> <br>
-                    Legacies.
+    <!-- Executive Hero Section -->
+    <header id="home" class="relative min-h-screen flex items-center pt-32 pb-16">
+        <div class="container mx-auto px-6 text-center md:text-left flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1 max-w-3xl">
+                <div class="inline-block bg-brand-surface text-brand-muted border border-brand-border font-bold text-xs uppercase tracking-widest px-4 py-2 rounded mb-8">
+                    Strategic Digital Advisory
+                </div>
+                <h1 class="text-5xl md:text-7xl font-display font-black mb-6 leading-[1.1] tracking-tight">
+                    Architecting <br>
+                    <span class="gradient-text">Market Dominance.</span>
                 </h1>
-                <p class="text-lg md:text-xl text-white/60 mb-10 max-w-2xl leading-relaxed">
-                    We partner with ambitious brands to build high-performance digital products.
-                    From elite web development to aggressive market positioning.
+                <p class="text-lg md:text-xl text-brand-muted mb-10 max-w-2xl leading-relaxed font-medium mx-auto md:mx-0">
+                    Seezium Technologies partners with ambitious enterprises to deploy high-performance web infrastructure and data-driven market expansion strategies.
                 </p>
 
-                <div class="flex flex-wrap gap-5">
-                    <a href="#work"
-                        class="bg-white text-black px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform">
-                        VIEW PROJECTS
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#work" class="btn-solid px-8 py-4 text-sm font-bold uppercase tracking-wider text-center text-white">
+                        Review Case Studies
                     </a>
-                    <a href="tel:+917234078068"
-                        class="border border-white/20 px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-all">
-                        CONSULTATION
+                    <a href="#contact" class="btn-outline px-8 py-4 text-sm font-bold uppercase tracking-wider text-center">
+                        Schedule Consultation
                     </a>
+                </div>
+            </div>
+            
+            <div class="flex-1 hidden md:block">
+                <!-- Modern geometric/tech representation -->
+                <div class="relative w-full max-w-md mx-auto aspect-square">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-brand-secondary via-brand-primary to-brand-accent rounded-2xl opacity-50 rotate-3 transition-transform duration-1000 hover:rotate-6 shadow-2xl"></div>
+                    <div class="absolute inset-0 bg-brand-surface rounded-2xl -rotate-3 border border-brand-border flex items-center justify-center p-8 text-center shadow-lg transition-transform duration-1000 hover:-rotate-1">
+                        <h3 class="text-4xl font-display font-black text-brand-text leading-tight tracking-tighter">Digital<br>Infrastructure<br>Engineered.</h3>
+                    </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <section id="services" class="py-32 bg-agency-surface">
+    <!-- Firm Overview -->
+    <section id="about" class="py-24 relative">
         <div class="container mx-auto px-6">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
-                <div class="max-w-xl">
-                    <h2 class="font-serif text-4xl md:text-5xl mb-6">Expertise</h2>
-                    <p class="text-white/50 italic text-lg">"Quality is not an act, it is a habit."</p>
-                </div>
-                <div class="text-agency-accent font-bold tracking-widest text-sm">01 / SERVICES</div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-1px bg-white/10 border border-white/10">
-                <div class="bg-agency-surface p-12 hover:bg-agency-dark transition-colors group">
-                    <div
-                        class="w-12 h-12 mb-8 flex items-center justify-center border border-white/20 group-hover:border-agency-accent transition-colors">
-                        <i class="fas fa-code text-white/40 group-hover:text-agency-accent"></i>
+            <div class="bg-brand-surface rounded-2xl shadow-modern p-10 md:p-20 border border-brand-border relative overflow-hidden">
+                <div class="grid md:grid-cols-2 gap-16 items-center relative z-10">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-display font-black mb-6 text-brand-text tracking-tight">The Firm.</h2>
+                        <div class="w-16 h-1 bg-brand-primary mb-8"></div>
                     </div>
-                    <h3 class="text-2xl font-bold mb-4">Web Architecture</h3>
-                    <p class="text-white/50 leading-relaxed mb-6">Next-gen web applications built with React, Python,
-                        and scalable cloud infrastructure.</p>
-                </div>
-
-                <div class="bg-agency-surface p-12 hover:bg-agency-dark transition-colors group">
-                    <div
-                        class="w-12 h-12 mb-8 flex items-center justify-center border border-white/20 group-hover:border-agency-accent transition-colors">
-                        <i class="fas fa-chart-line text-white/40 group-hover:text-agency-accent"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">Growth Strategy</h3>
-                    <p class="text-white/50 leading-relaxed mb-6">Data-driven SEO and performance marketing to dominate
-                        Lucknow's digital landscape.</p>
-                </div>
-
-                <div class="bg-agency-surface p-12 hover:bg-agency-dark transition-colors group">
-                    <div
-                        class="w-12 h-12 mb-8 flex items-center justify-center border border-white/20 group-hover:border-agency-accent transition-colors">
-                        <i class="fas fa-fingerprint text-white/40 group-hover:text-agency-accent"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-4">Identity Design</h3>
-                    <p class="text-white/50 leading-relaxed mb-6">Crafting high-end visual identities that resonate with
-                        premium audiences.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="work" class="py-32">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-20">
-                <h2 class="font-serif text-4xl md:text-5xl mb-4">Recent Deployments</h2>
-                <div class="w-20 h-1 bg-agency-accent mx-auto"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-                <div class="group cursor-pointer">
-                    <div class="relative aspect-video overflow-hidden rounded-lg mb-6 bg-agency-surface">
-                        <div
-                            class="absolute inset-0 bg-agency-accent/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
-                            <span class="bg-white text-black px-6 py-2 rounded-full font-bold text-sm">VIEW CASE</span>
+                    <div>
+                        <p class="text-lg text-brand-muted leading-relaxed mb-6 font-medium">
+                            Seezium Technologies operates at the intersection of robust software engineering and aggressive commercial growth. Based in Lucknow, we act as the digital infrastructure backbone for our clients.
+                        </p>
+                        <p class="text-lg text-brand-muted leading-relaxed mb-8 font-medium">
+                            We do not rely on templates or standardized approaches. Every digital product we engineer, and every growth protocol we deploy, is tailored to secure a definitive competitive advantage in your sector.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6 pt-8 border-t border-brand-border">
+                            <div class="bg-brand-bg p-6 rounded-xl text-center border border-brand-border">
+                                <span class="block text-4xl font-display font-black text-brand-accent mb-2">100%</span>
+                                <span class="text-xs uppercase tracking-wider font-bold text-brand-muted">In-House Engineering</span>
+                            </div>
+                            <div class="bg-brand-bg p-6 rounded-xl text-center border border-brand-border">
+                                <span class="block text-4xl font-display font-black text-brand-primary mb-2">ROI</span>
+                                <span class="text-xs uppercase tracking-wider font-bold text-brand-muted">Driven Strategies</span>
+                            </div>
                         </div>
-                        <img src="images/kopykitaab.png"
-                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60">
-                    </div>
-                    <h3 class="text-xl font-bold mb-1">KOPYKITAAB</h3>
-                    <p class="text-white/40 text-sm tracking-widest uppercase">EdTech Architecture</p>
-                </div>
-
-                <div class="group cursor-pointer">
-                    <div class="relative aspect-video overflow-hidden rounded-lg mb-6 bg-agency-surface">
-                        <div
-                            class="absolute inset-0 bg-agency-accent/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
-                            <span class="bg-white text-black px-6 py-2 rounded-full font-bold text-sm">VIEW CASE</span>
-                        </div>
-                        <img src="images/hotel-leaf.png"
-                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60">
-                    </div>
-                    <h3 class="text-xl font-bold mb-1">HOTEL LEAF</h3>
-                    <p class="text-white/40 text-sm tracking-widest uppercase">Hospitality Experience</p>
-                </div>
-
-                <div class="group cursor-pointer">
-                    <div class="relative aspect-video overflow-hidden rounded-lg mb-6 bg-agency-surface">
-                        <div
-                            class="absolute inset-0 bg-agency-accent/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-10">
-                            <span class="bg-white text-black px-6 py-2 rounded-full font-bold text-sm">VIEW CASE</span>
-                        </div>
-                        <img src="images/saral-foundation.png"
-                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 opacity-60">
-                    </div>
-                    <h3 class="text-xl font-bold mb-1">SARAL FOUNDATION</h3>
-                    <p class="text-white/40 text-sm tracking-widest uppercase">Social Impact Platform</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="pricing" class="py-32 bg-agency-dark">
-        <div class="container mx-auto px-6">
-            <div class="text-center mb-20">
-                <!-- <div class="text-agency-accent font-bold tracking-widest text-sm mb-4">02 / PRICING PLANS</div> -->
-                <h2 class="font-serif text-4xl md:text-5xl mb-6">Flexible <span
-                        class="italic text-gradient pr-1">Plans</span> for Growth</h2>
-                <p class="text-white/50 italic text-lg max-w-2xl mx-auto">"Select a marketing and development package
-                    calibrated to scale your brand's digital footprints."</p>
-                <div class="w-20 h-1 bg-agency-accent mx-auto mt-8"></div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto items-stretch">
-                <!-- Growth Plan -->
-                <div
-                    class="glass p-10 rounded-3xl border border-white/10 flex flex-col justify-between transition-all duration-300 hover:border-agency-accent/50 group relative">
-                    <div class="space-y-6">
-                        <div>
-                            <span class="text-agency-accent text-xs font-bold tracking-widest uppercase">//
-                                growth_pkg</span>
-                            <h3 class="font-serif text-3xl font-bold mt-2">Growth Plan</h3>
-                        </div>
-                        <p class="text-white/50 text-sm leading-relaxed">Ideal for growing brands that want more
-                            visibility, engagement & performance.</p>
-
-                        <div class="flex items-baseline gap-2 py-6 border-y border-white/10">
-                            <span class="font-serif text-5xl font-bold tracking-tight">₹8,000</span>
-                            <span class="text-white/40 text-sm">/ month</span>
-                        </div>
-
-                        <ul class="space-y-4 text-sm text-white/70">
-                            <li class="flex items-center gap-4">
-                                <i class="fas fa-check text-agency-accent text-xs"></i>
-                                <span>Website (5 to 8 Pages)</span>
-                            </li>
-                            <li class="flex items-center gap-4">
-                                <i class="fas fa-check text-agency-accent text-xs"></i>
-                                <span>6 Reels</span>
-                            </li>
-                            <li class="flex items-center gap-4">
-                                <i class="fas fa-check text-agency-accent text-xs"></i>
-                                <span>12 Posters</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fas fa-check text-agency-accent text-xs mt-1"></i>
-                                <div>
-                                    <span class="block text-white font-medium">Social Media Management</span>
-                                    <span
-                                        class="text-[10px] text-white/40 mt-1 block tracking-widest uppercase">Instagram
-                                        | Facebook | YouTube</span>
-                                </div>
-                            </li>
-                            <li class="flex items-center gap-4">
-                                <i class="fas fa-check text-agency-accent text-xs"></i>
-                                <span>2 Meta Ads</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-10">
-                        <a href="https://wa.me/917234078068?text=Hi%20Seezium!%20I%20want%20to%20get%20started%20with%20the%20Growth%20Plan."
-                            target="_blank"
-                            class="block text-center w-full py-4 rounded-xl border border-white/20 text-white font-bold text-sm tracking-widest hover:bg-white/10 transition-all">
-                            CHOOSE GROWTH
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Scale Plan -->
-                <div
-                    class="glass p-10 rounded-3xl border border-agency-accent/50 flex flex-col justify-between transition-all duration-300 hover:border-agency-accent relative group shadow-lg shadow-agency-accent/5">
-                    <div
-                        class="absolute top-6 right-6 bg-agency-accent text-white text-[10px] tracking-widest uppercase font-bold px-4 py-1.5 rounded-full">
-                        Best Value
-                    </div>
-
-                    <div class="space-y-6">
-                        <div>
-                            <span class="text-agency-accent text-xs font-bold tracking-widest uppercase">//
-                                scale_pkg</span>
-                            <h3 class="font-serif text-3xl font-bold mt-2">Scale Plan</h3>
-                        </div>
-                        <p class="text-white/50 text-sm leading-relaxed max-w-[85%]">Ideal for growing and large
-                            businesses looking for maximum market presence and performance.</p>
-
-                        <div class="flex items-baseline gap-2 py-6 border-y border-white/10">
-                            <span class="font-serif text-5xl font-bold tracking-tight text-gradient">₹14,000</span>
-                            <span class="text-white/40 text-sm">/ month</span>
-                        </div>
-
-                        <ul class="space-y-4 text-sm text-white/70">
-                            <li class="flex items-center gap-4">
-                                <i class="fas fa-check text-agency-accent text-xs"></i>
-                                <span>Multiple Pages Website</span>
-                            </li>
-                            <li class="flex items-center gap-4">
-                                <i class="fas fa-check text-agency-accent text-xs"></i>
-                                <span>12 Reels</span>
-                            </li>
-                            <li class="flex items-center gap-4">
-                                <i class="fas fa-check text-agency-accent text-xs"></i>
-                                <span>14 Posters</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <i class="fas fa-check text-agency-accent text-xs mt-1"></i>
-                                <div>
-                                    <span class="block text-white font-medium">Social Media Management</span>
-                                    <span
-                                        class="text-[10px] text-white/40 mt-1 block tracking-widest uppercase">Instagram
-                                        | Facebook | YouTube</span>
-                                </div>
-                            </li>
-                            <li class="flex items-center gap-4">
-                                <i class="fas fa-check text-agency-accent text-xs"></i>
-                                <span>6 Meta Ads</span>
-                            </li>
-                            <li class="flex items-center gap-4">
-                                <i class="fas fa-check text-agency-accent text-xs"></i>
-                                <span>Branding Support</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="pt-10">
-                        <a href="https://wa.me/917234078068?text=Hi%20Seezium!%20I%20want%20to%20get%20started%20with%20the%20Scale%20Plan."
-                            target="_blank"
-                            class="block text-center w-full py-4 rounded-xl bg-agency-accent text-white font-bold text-sm tracking-widest hover:brightness-110 transition-all shadow-lg shadow-agency-accent/20">
-                            CHOOSE SCALE
-                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contact" class="py-32 bg-agency-dark">
+    <!-- Capabilities -->
+    <section id="services" class="py-24 bg-brand-surface border-y border-brand-border">
         <div class="container mx-auto px-6">
-            <div
-                class="glass p-10 md:p-20 rounded-3xl border border-white/10 flex flex-col md:flex-row gap-16 items-center">
-                <div class="flex-1">
-                    <h2 class="font-serif text-5xl mb-8 leading-tight">Ready to start your <span
-                            class="italic text-agency-accent">Ascension?</span></h2>
-                    <p class="text-white/60 text-lg mb-10">We are currently accepting new high-impact projects for 2026.
+            <div class="mb-16 flex flex-col md:flex-row justify-between items-end pb-6 border-b border-brand-border">
+                <h2 class="text-4xl md:text-5xl font-display font-black text-brand-text tracking-tight">Core Capabilities.</h2>
+                <span class="text-brand-muted text-sm font-bold tracking-wider uppercase mt-4 md:mt-0">Service Verticals</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-brand-bg p-10 rounded-xl shadow-sm card-hover border border-brand-border">
+                    <div class="mb-6">
+                        <i class="fas fa-network-wired text-3xl text-brand-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold mb-4 text-brand-text">Web Architecture</h3>
+                    <p class="text-brand-muted leading-relaxed font-medium">
+                        Engineering robust, scalable web applications. We specialize in custom infrastructure, dynamic admin panels, and seamless e-commerce integration.
                     </p>
+                </div>
 
-                    <div class="space-y-6">
-                        <a href="tel:+917234078068" class="flex items-center gap-4 group">
-                            <div
-                                class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-agency-accent transition-colors">
-                                <i class="fas fa-phone-alt"></i>
-                            </div>
-                            <span class="text-xl font-medium">+91 72340 78068</span>
-                        </a>
-                        <a href="https://wa.me/917234078068" class="flex items-center gap-4 group">
-                            <div
-                                class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-green-500 transition-colors">
-                                <i class="fab fa-whatsapp"></i>
-                            </div>
-                            <span class="text-xl font-medium">Chat with a Strategist</span>
-                        </a>
+                <div class="bg-brand-bg p-10 rounded-xl shadow-sm card-hover border border-brand-border">
+                    <div class="mb-6">
+                        <i class="fas fa-chart-line text-3xl text-brand-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold mb-4 text-brand-text">Growth Protocol</h3>
+                    <p class="text-brand-muted leading-relaxed font-medium">
+                        Data-backed performance marketing. Leveraging Meta, Google Ads, and automated CRM workflows to maximize client acquisition.
+                    </p>
+                </div>
+
+                <div class="bg-brand-bg p-10 rounded-xl shadow-sm card-hover border border-brand-border">
+                    <div class="mb-6">
+                        <i class="fas fa-chess-knight text-3xl text-brand-secondary"></i>
+                    </div>
+                    <h3 class="text-2xl font-display font-bold mb-4 text-brand-text">Brand Positioning</h3>
+                    <p class="text-brand-muted leading-relaxed font-medium">
+                        Establishing premium market authority through high-end visual identity, strategic content creation, and influencer network collaborations.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="work" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="mb-16">
+                <h2 class="text-4xl md:text-5xl font-display font-black mb-6 text-brand-text tracking-tight">Recent Deployments.</h2>
+                <div class="w-16 h-1 bg-brand-primary"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Project 1 -->
+                <div class="bg-brand-surface rounded-xl shadow-modern overflow-hidden card-hover group border border-brand-border">
+                    <div class="relative aspect-video overflow-hidden bg-brand-bg">
+                        <!-- Image grayscale removed as requested -->
+                        <img src="static/images/kopykitaab.png" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" alt="KopyKitaab" onerror="this.style.display='none'">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-display font-bold text-brand-text uppercase mb-1">KopyKitaab</h3>
+                        <p class="text-brand-primary text-xs font-bold uppercase tracking-widest">EdTech Infrastructure</p>
                     </div>
                 </div>
 
-                <div class="w-full md:w-[400px]">
-                    <form id="leadForm" class="space-y-4">
-                        <input type="text" placeholder="Full Name"
-                            class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-agency-accent transition-colors"
-                            required>
-                        <input type="tel" placeholder="Mobile Number"
-                            class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-agency-accent transition-colors"
-                            required>
-                        <input type="text" placeholder="Comments (Optional)"
-                            class="w-full bg-white/5 border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-agency-accent transition-colors">
-                        <!-- <select class="w-full bg-agency-surface border border-white/10 rounded-xl px-6 py-4 focus:outline-none focus:border-agency-accent transition-colors">
-                            <option>Web Development</option>
-                            <option>Digital Marketing</option>
-                            <option>Full Agency Retainer</option>
-                        </select> -->
-                        <button type="submit"
-                            class="w-full bg-agency-accent text-white rounded-xl py-5 font-bold hover:brightness-110 transition-all shadow-lg shadow-agency-accent/20">
-                            SUBMIT ENQUIRY
+                <!-- Project 2 -->
+                <div class="bg-brand-surface rounded-xl shadow-modern overflow-hidden card-hover group border border-brand-border">
+                    <div class="relative aspect-video overflow-hidden bg-brand-bg">
+                        <img src="static/images/hotel-leaf.png" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" alt="Hotel Leaf" onerror="this.style.display='none'">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-display font-bold text-brand-text uppercase mb-1">Hotel Leaf</h3>
+                        <p class="text-brand-accent text-xs font-bold uppercase tracking-widest">Hospitality Architecture</p>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-brand-surface rounded-xl shadow-modern overflow-hidden card-hover group border border-brand-border">
+                    <div class="relative aspect-video overflow-hidden bg-brand-bg">
+                        <img src="static/images/saral-foundation.png" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" alt="Saral Foundation" onerror="this.style.display='none'">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-xl font-display font-bold text-brand-text uppercase mb-1">Saral Foundation</h3>
+                        <p class="text-brand-secondary text-xs font-bold uppercase tracking-widest">Platform Development</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <a href="#" class="btn-outline px-10 py-4 text-sm font-bold uppercase tracking-wider inline-block">
+                    View Complete Archive
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Retainer Pricing -->
+    <section id="pricing" class="py-24 bg-brand-surface geo-shape pb-32">
+        <div class="container mx-auto px-6">
+            <div class="mb-20 text-center">
+                <h2 class="text-4xl md:text-5xl font-display font-black mb-4 tracking-tight">Engagement Tiers.</h2>
+                <p class="text-brand-muted text-lg font-medium">Structured retainers for scalable growth.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+                
+                <!-- Growth Plan -->
+                <div class="bg-brand-bg p-10 rounded-xl border border-brand-border flex flex-col justify-between hover:border-brand-primary transition-colors">
+                    <div>
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-display font-bold mb-2">Growth</h3>
+                            <p class="text-brand-muted text-sm h-10">Foundational digital presence and market entry strategy.</p>
+                        </div>
+                        
+                        <div class="flex items-baseline gap-1 mb-8 pb-8 border-b border-brand-border">
+                            <span class="text-4xl font-display font-black">₹8,000</span>
+                            <span class="text-brand-muted font-bold text-xs uppercase tracking-widest">/ Mo</span>
+                        </div>
+
+                        <ul class="space-y-4 font-medium text-brand-text mb-10 text-sm">
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-primary mt-1"></i> <span>Basic website and support</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-primary mt-1"></i> <span>Social media management</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-primary mt-1"></i> <span>Edits and reels</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-primary mt-1"></i> <span>Posters & Branding</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-primary mt-1"></i> <span>Meta ads management</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/917234078068?text=I'm%20interested%20in%20the%20Growth%20Retainer" class="block w-full py-4 text-center font-bold text-sm uppercase tracking-wider rounded-lg bg-brand-text text-brand-bg hover:bg-white transition-colors">
+                        Initiate Growth
+                    </a>
+                </div>
+
+                <!-- Scale Plan (Highlighted) -->
+                <div class="bg-brand-bg p-10 rounded-xl border border-brand-border flex flex-col justify-between hover:border-brand-primary transition-colors relative transform shadow-2xl">
+                    <div class="absolute top-0 right-0 bg-brand-text text-brand-bg text-xs font-bold uppercase tracking-widest px-4 py-1 rounded-bl-lg">
+                        Recommended
+                    </div>
+                    <div>
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-display font-bold mb-2 text-white">Scale</h3>
+                            <p class="text-white/80 text-sm h-10">Advanced architecture and aggressive market expansion.</p>
+                        </div>
+                        
+                        <div class="flex items-baseline gap-1 mb-8 pb-8 border-b border-white/20">
+                            <span class="text-4xl font-display font-black text-white">₹18,000</span>
+                            <span class="text-white/80 font-bold text-xs uppercase tracking-widest">/ Mo</span>
+                        </div>
+
+                        <ul class="space-y-4 font-medium text-white mb-10 text-sm">
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1"></i> <span>Dynamic website with admin</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1"></i> <span>WhatsApp automation</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1"></i> <span>Social media management</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1"></i> <span>Edits, reels & Influencers</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1"></i> <span>Branding support & Posters</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1"></i> <span>Meta and Google ads</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/917234078068?text=I'm%20interested%20in%20the%20Scale%20Retainer" class="block w-full py-4 text-center font-bold text-sm uppercase tracking-wider rounded-lg bg-brand-text text-brand-bg hover:bg-white transition-colors">
+                        Initiate Scale
+                    </a>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="bg-brand-bg p-10 rounded-xl border border-brand-border flex flex-col justify-between hover:border-brand-accent transition-colors">
+                    <div>
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-display font-bold mb-2">Premium</h3>
+                            <p class="text-brand-muted text-sm h-10">Comprehensive digital ecosystem and brand dominance.</p>
+                        </div>
+                        
+                        <div class="flex items-baseline gap-1 mb-8 pb-8 border-b border-brand-border">
+                            <span class="text-4xl font-display font-black">₹35,000</span>
+                            <span class="text-brand-muted font-bold text-xs uppercase tracking-widest">/ Mo</span>
+                        </div>
+
+                        <ul class="space-y-4 font-medium text-brand-text mb-10 text-sm">
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1"></i> <span>Dynamic site + Shopify</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1"></i> <span>WhatsApp & email auto</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1"></i> <span>Social, Edits & Influencers</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1"></i> <span>UGC Strategy & Branding</span></li>
+                            <li class="flex items-start gap-3"><i class="fas fa-check text-brand-accent mt-1"></i> <span>Meta and Google ads</span></li>
+                        </ul>
+                    </div>
+                    <a href="https://wa.me/917234078068?text=I'm%20interested%20in%20the%20Premium%20Retainer" class="block w-full py-4 text-center font-bold text-sm uppercase tracking-wider rounded-lg bg-brand-text text-brand-bg hover:bg-white transition-colors">
+                        Initiate Premium
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation / Contact -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="max-w-6xl mx-auto bg-brand-surface rounded-2xl shadow-modern p-10 md:p-16 flex flex-col md:flex-row gap-16 items-center border border-brand-border">
+                <div class="flex-1">
+                    <h2 class="text-4xl md:text-5xl font-display font-black mb-6 text-brand-text tracking-tight">Schedule a Consultation.</h2>
+                    <p class="text-brand-muted text-lg mb-10 leading-relaxed font-medium">Submit your details below. A senior strategist will review your requirements and coordinate an initial diagnostic call.</p>
+
+                    <div class="space-y-6 pt-8 border-t border-brand-border">
+                        <div class="flex items-center gap-4 text-brand-text">
+                            <i class="fas fa-phone-alt text-brand-primary w-6"></i>
+                            <span class="font-bold text-lg">+91 72340 78068</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-brand-text">
+                            <i class="fas fa-envelope text-brand-primary w-6"></i>
+                            <span class="font-bold text-lg">strategy@seezium.in</span>
+                        </div>
+                        <div class="flex items-center gap-4 text-brand-text">
+                            <i class="fas fa-map-marker-alt text-brand-primary w-6"></i>
+                            <span class="font-bold text-lg">Lucknow, UP, India</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full md:w-[450px]">
+                    <form id="leadForm" class="space-y-6 bg-brand-bg p-8 rounded-xl border border-brand-border">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2">Full Name</label>
+                            <input type="text" class="w-full bg-brand-surface border border-brand-border rounded-lg px-4 py-3 text-brand-text focus:outline-none focus:border-brand-primary transition-colors" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2">Corporate Email / Phone</label>
+                            <input type="text" class="w-full bg-brand-surface border border-brand-border rounded-lg px-4 py-3 text-brand-text focus:outline-none focus:border-brand-primary transition-colors" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-brand-muted mb-2">Project Scope</label>
+                            <textarea rows="4" class="w-full bg-brand-surface border border-brand-border rounded-lg px-4 py-3 text-brand-text focus:outline-none focus:border-brand-primary transition-colors resize-none"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-solid w-full py-4 text-sm font-bold uppercase tracking-wider mt-4">
+                            Submit Inquiry
                         </button>
                     </form>
                 </div>
@@ -398,57 +461,87 @@
         </div>
     </section>
 
-    <!-- <footer class="py-12 border-t border-white/5">
-        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
-            <p class="text-white/30 text-sm">© 2026 SEEZIUM TECH. Lucknow, UP. All Rights Reserved.</p>
-            <div class="flex gap-8">
-                <a href="#" class="text-white/30 hover:text-white transition-colors"><i class="fab fa-instagram"></i></a>
-                <a href="#" class="text-white/30 hover:text-white transition-colors"><i class="fab fa-linkedin"></i></a>
-                <a href="#" class="text-white/30 hover:text-white transition-colors"><i class="fab fa-twitter"></i></a>
-            </div>
-        </div>
-    </footer> -->
-
-    <footer class="py-12 border-t border-white/5">
+    <!-- Professional Footer -->
+    <footer class="pt-20 pb-10 bg-brand-surface border-t border-brand-border">
         <div class="container mx-auto px-6">
-            <div
-                class="flex flex-wrap justify-center md:justify-start gap-x-8 gap-y-4 mb-8 text-xs uppercase tracking-[0.2em] font-bold text-white/40">
-                <a href="/legal" class="hover:text-agency-accent transition-colors">Terms of Service</a>
-                <a href="/legal" class="hover:text-agency-accent transition-colors">Privacy Policy</a>
-                <a href="/legal" class="hover:text-agency-accent transition-colors">Refund Policy</a>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                
+                <div class="md:col-span-1">
+                    <h4 class="text-2xl font-display font-black mb-6 text-brand-text flex items-center gap-2">
+                        <div class="bg-brand-surface border border-brand-border p-1.5 rounded-md shadow-sm">
+                            <img src="static/images/seezium-tp.png" class="h-4 w-4 object-contain" alt="" onerror="this.style.display='none'">
+                        </div>
+                        SEEZIUM
+                    </h4>
+                    <p class="text-brand-muted text-sm leading-relaxed mb-6 font-medium">
+                        Strategic digital advisory and engineering firm focused on scalable growth and robust software architecture.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="https://www.linkedin.com/company/seezium-in/" target="_blank" class="w-10 h-10 rounded-lg bg-brand-bg text-brand-muted flex items-center justify-center border border-brand-border hover:bg-brand-primary hover:text-white hover:border-brand-primary transition-colors"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/seezium.in/" target="_blank" class="w-10 h-10 rounded-lg bg-brand-bg text-brand-muted flex items-center justify-center border border-brand-border hover:bg-brand-secondary hover:text-white hover:border-brand-secondary transition-colors"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank" class="w-10 h-10 rounded-lg bg-brand-bg text-brand-muted flex items-center justify-center border border-brand-border hover:bg-brand-accent hover:text-white hover:border-brand-accent transition-colors"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider mb-6 text-brand-text">Firm</h4>
+                    <ul class="space-y-4 text-sm text-brand-muted font-medium">
+                        <li><a href="#about" class="hover:text-brand-primary transition-colors">Overview</a></li>
+                        <li><a href="#services" class="hover:text-brand-primary transition-colors">Capabilities</a></li>
+                        <li><a href="#work" class="hover:text-brand-primary transition-colors">Case Studies</a></li>
+                        <li><a href="#pricing" class="hover:text-brand-primary transition-colors">Retainers</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider mb-6 text-brand-text">Compliance</h4>
+                    <ul class="space-y-4 text-sm text-brand-muted font-medium">
+                        <li><a href="/legal" class="hover:text-brand-primary transition-colors">Terms of Service</a></li>
+                        <li><a href="/legal" class="hover:text-brand-primary transition-colors">Privacy Policy</a></li>
+                        <li><a href="/legal" class="hover:text-brand-primary transition-colors">Refund Policy</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider mb-6 text-brand-text">Headquarters</h4>
+                    <ul class="space-y-2 text-sm text-brand-muted font-medium">
+                        <li>Lucknow, Uttar Pradesh</li>
+                        <li>India</li>
+                    </ul>
+                </div>
             </div>
 
-            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
-                <p class="text-white/30 text-sm">© 2026 SEEZIUM TECHNOLOGIES. All Rights Reserved.</p>
-                <div class="flex gap-8">
-                    <a href="https://www.instagram.com/seezium.in/" target="_blank"
-                        class="text-white/30 hover:text-white transition-colors" aria-label="Instagram"><i
-                            class="fab fa-instagram"></i></a>
-                    <a href="https://www.linkedin.com/company/seezium-in/" target="_blank"
-                        class="text-white/30 hover:text-white transition-colors" aria-label="LinkedIn"><i
-                            class="fab fa-linkedin"></i></a>
-                    <a href="#" target="_blank" class="text-white/30 hover:text-white transition-colors"
-                        aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                </div>
+            <div class="border-t border-brand-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-bold uppercase tracking-wider text-brand-muted">
+                <p>&copy; 2026 Seezium Technologies. All Rights Reserved.</p>
+                <p>Strategic Digital Advisory</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Smooth scroll adjustment for fixed header
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
                 document.querySelector(this.getAttribute('href')).scrollIntoView({
                     behavior: 'smooth'
                 });
+                const menu = document.getElementById('mobileMenu');
+                if (!menu.classList.contains('hidden')) {
+                    menu.classList.add('hidden');
+                }
             });
         });
 
-        // Simple Form Alert
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+
         document.getElementById('leadForm').addEventListener('submit', function (e) {
             e.preventDefault();
-            alert('Your request has been prioritized. Our team will reach out shortly.');
+            alert('Your inquiry has been received. A strategist will contact you shortly.');
             this.reset();
         });
     </script>
